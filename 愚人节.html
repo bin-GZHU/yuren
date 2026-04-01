@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>友谊的小船它已经翻了</title>
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+    }
+    body{
+      background:#fdf6f9;
+      padding:25px;
+    }
+    .container{
+      max-width:420px;
+      margin:0 auto;
+    }
+    .page{
+      background:#fff;
+      border-radius:22px;
+      padding:30px;
+      box-shadow:0 6px 25px rgba(0,0,0,0.06);
+      display:none;
+      animation:fade .5s ease;
+      margin-bottom:20px;
+    }
+    .page.active{display:block;}
+    @keyframes fade{
+      from{opacity:0;transform:translateY(10px);}
+      to{opacity:1;transform:translateY(0);}
+    }
+    .title{
+      font-size:24px;
+      font-weight:bold;
+      color:#ff578f;
+      text-align:center;
+      margin-bottom:8px;
+    }
+    .sub-title{
+      text-align:center;
+      color:#888;
+      font-size:14px;
+      margin-bottom:18px;
+    }
+    .gif{text-align:center;margin:15px 0;}
+    .gif img{height:130px;border-radius:12px;}
+    .content{
+      font-size:15px;
+      line-height:1.8;
+      color:#333;
+      text-align:center;
+      margin:15px 0;
+    }
+    .crime-box{
+      background:#fff3f8;
+      padding:18px;
+      border-radius:12px;
+      line-height:2;
+      font-size:15px;
+    }
+    .serious-title{
+      font-weight:bold;
+      color:#ff578f;
+      text-align:center;
+      font-size:16px;
+      margin-bottom:10px;
+      line-height:1.6;
+    }
+    .ninegrid{
+      margin-top:12px;
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:8px;
+    }
+    .ninegrid img{
+      width:100%;
+      aspect-ratio:1/1;
+      object-fit:cover;
+      border-radius:10px;
+      background:#fff;
+      box-shadow:0 4px 14px rgba(0,0,0,0.06);
+    }
+    .btn-group{
+      display:flex;
+      gap:10px;
+      margin-top:20px;
+    }
+    .btn{
+      flex:1;
+      padding:13px;
+      border:none;
+      border-radius:50px;
+      color:#fff;
+      font-size:15px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:.2s;
+    }
+    .btn:hover{transform:translateY(-1px);}
+    .btn-pink{background:#ff578f;}
+    .btn-gray{background:#b0b0b0;}
+    .btn-green{background:#4cd964;}
+    .final-text{
+      text-align:center;
+      font-size:17px;
+      font-weight:bold;
+      color:#ff578f;
+      margin:20px 0;
+      line-height:1.7;
+    }
+    .heart{text-align:center;font-size:36px;margin:10px 0;}
+    .mini-tip{
+      margin-top:12px;
+      font-size:13px;
+      color:#666;
+      text-align:center;
+      line-height:1.6;
+    }
+    .confetti{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      z-index:9999;
+    }
+    .confetti i{
+      position:absolute;
+      width:10px;
+      height:14px;
+      opacity:.95;
+      transform:translateY(-30px) rotate(0deg);
+      animation:fall linear forwards;
+    }
+    @keyframes fall{
+      to{transform:translateY(calc(100vh + 40px)) rotate(540deg); opacity:1}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- 1 启动页 -->
+    <div class="page active" id="p1">
+      <div class="title">友谊的小船它已经翻了</div>
+      <div class="gif">
+        <img src="微信图片_2026-04-01_214432_990.jpg" alt="Two">
+      </div>
+      <div class="content">
+        说好同甘共苦不吃泡面<br>
+        结果我偷偷吃了还发照片炫耀<br>
+        船，翻得很合理
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-pink" onclick="go(2)">查看罪状 📜</button>
+      </div>
+    </div>
+
+    <!-- 2 罪行页 -->
+    <div class="page" id="p2">
+      <div class="title">本人罪状</div>
+      <div class="gif">
+        <img src="f7d4d2efc27aae5e46de2bd236e87e72.jpg" alt="泡面">
+      </div>
+      <div class="crime-box">
+        ✅ 抵制不住泡面诱惑<br>
+        ✅ 趁你晚安偷偷干饭<br>
+        ✅ 第二天主动炫耀，纯属嘴贱
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-green" id="quickForgive">原谅 💖</button>
+        <button class="btn btn-gray" onclick="go(3)">勉强听你狡辩 😏</button>
+      </div>
+    </div>
+
+    <!-- 3 认错页 -->
+    <div class="page" id="p3">
+      <div class="title"><del>狡辩</del>认错</div>
+      <div class="gif">
+        <img src="wxid_5n5okfjpx3o412.jpg" alt="我">
+      </div>
+      <div class="content">
+        我错了！但真不是馋。<br>
+        炫耀纯属脑子短路，想找你聊天。<br>
+        下次绝对同甘共苦，绝不偷偷吃独食！
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-pink" onclick="go(4)">进入赎罪方案 🧐</button>
+      </div>
+    </div>
+
+    <!-- 4 赎罪页（愚人节特别版） -->
+    <div class="page" id="p4">
+      <div id="p4Intro">
+        <div class="title" id="p4IntroTitle">赎罪申请：娃娃担保</div>
+        <div class="sub-title" id="p4IntroSub">看在这娃娃这么可爱的份上…你就原谅我一次吧</div>
+        <div class="gif">
+          <img id="p4Img" src="微信图片_20260401221528_89_223.jpg" alt="娃娃">
+        </div>
+        <div class="content" id="p4IntroContent">
+          它负责可爱，我负责改错，你负责点一下“原谅”。
+        </div>
+      </div>
+
+      <div class="crime-box" id="planText" style="display:none"></div>
+
+      <div class="btn-group" id="p4Buttons">
+        <button class="btn btn-gray" id="noForgive">就是不原谅 😏</button>
+        <button class="btn btn-pink" id="finalForgive">看在你这么会认错的份上，原谅你啦 💖</button>
+      </div>
+    </div>
+
+  </div>
+  <div class="confetti" id="confetti"></div>
+
+  <script>
+    let cur = 1;
+    function go(num){
+      document.getElementById('p' + cur).classList.remove('active');
+      document.getElementById('p' + num).classList.add('active');
+      cur = num;
+    }
+
+    // 点原谅 → 弹窗 → 按钮消失 → 页面不动
+    document.getElementById('quickForgive').onclick = function(){
+      alert('这么快就原谅啦？我代码不是白写啦！');
+      this.style.display = 'none';
+    };
+
+    // 赎罪页：只有两个按钮（不原谅 / 原谅）
+    const planText = document.getElementById('planText');
+    const finalForgive = document.getElementById('finalForgive');
+    const p4Buttons = document.getElementById('p4Buttons');
+    const p4Img = document.getElementById('p4Img');
+    const p4IntroTitle = document.getElementById('p4IntroTitle');
+    const p4IntroSub = document.getElementById('p4IntroSub');
+    const p4IntroContent = document.getElementById('p4IntroContent');
+    const confetti = document.getElementById('confetti');
+
+    function popConfetti(count){
+      const colors = ['#ff578f','#ffb703','#60a5fa','#34d399','#a78bfa','#fb7185'];
+      const n = count || 60;
+      for (let i = 0; i < n; i++) {
+        const el = document.createElement('i');
+        const left = Math.random() * 100;
+        const dur = 1100 + Math.random() * 1400;
+        const delay = Math.random() * 240;
+        const size = 8 + Math.random() * 10;
+        const rot = Math.random() * 180;
+        el.style.left = left + 'vw';
+        el.style.background = colors[i % colors.length];
+        el.style.width = Math.round(size) + 'px';
+        el.style.height = Math.round(size * 1.2) + 'px';
+        el.style.borderRadius = (Math.random() < 0.5 ? '3px' : '999px');
+        el.style.animationDuration = dur + 'ms';
+        el.style.animationDelay = delay + 'ms';
+        el.style.transform = `translateY(-30px) rotate(${rot}deg)`;
+        confetti.appendChild(el);
+        setTimeout(() => el.remove(), dur + delay + 80);
+      }
+    }
+
+    function showSeriousPlan(){
+      planText.style.display = 'block';
+      planText.innerHTML =
+        '<div class="serious-title">今晚以后保证同甘共苦！！</div>' +
+        '<div class="ninegrid">' +
+          '<img src="微信图片_20260401220304_88_223.jpg" alt="同甘共苦">' +
+          '<img src="微信图片_20260401220304_88_223.jpg" alt="同甘共苦">' +
+          '<img src="微信图片_20260401220304_88_223.jpg" alt="同甘共苦">' +
+          '<img src="微信图片_20260401220304_88_223.jpg" alt="同甘共苦">' +
+          '<img src="微信图片_20260401220304_88_223.jpg" alt="同甘共苦">' +
+          '<img src="微信图片_20260401220304_88_223.jpg" alt="同甘共苦">' +
+          '<img src="微信图片_20260401220304_88_223.jpg" alt="同甘共苦">' +
+          '<img src="微信图片_20260401220304_88_223.jpg" alt="同甘共苦">' +
+          '<img src="微信图片_20260401220304_88_223.jpg" alt="同甘共苦">' +
+        '</div>';
+      if (p4Img) p4Img.src = '微信图片_20260401215359_85_223.jpg';
+      if (p4IntroTitle) p4IntroTitle.style.display = 'none';
+      if (p4IntroSub) p4IntroSub.style.display = 'none';
+      if (p4IntroContent) p4IntroContent.style.display = 'none';
+      if (p4Buttons) p4Buttons.style.display = 'none';
+    }
+
+    function showPrankPlan(){
+      planText.style.display = 'block';
+      planText.innerHTML =
+        '🤡 赎罪：<br>' +
+        '✅ 请你吃“炸鸡柳配橙汁”<br>' +
+        '✅ 但是——只有照片，没有实物<br>';
+      if (p4Img) p4Img.src = '微信图片_20260401214912_83_223.jpg';
+      if (p4IntroTitle) p4IntroTitle.style.display = 'none';
+      if (p4IntroSub) p4IntroSub.style.display = 'none';
+      if (p4IntroContent) p4IntroContent.style.display = 'none';
+      if (p4Buttons) p4Buttons.style.display = 'none';
+    }
+
+    planText.style.display = 'none';
+    planText.innerHTML = '';
+    if (p4IntroTitle) p4IntroTitle.style.display = 'block';
+    if (p4IntroSub) p4IntroSub.style.display = 'block';
+    if (p4IntroContent) p4IntroContent.style.display = 'block';
+    if (p4Buttons) p4Buttons.style.display = 'flex';
+
+    finalForgive.onclick = function(){
+      showPrankPlan();
+      popConfetti(80);
+      setTimeout(function(){
+        alert('稍等一下…');
+        setTimeout(function(){
+          let ok = confirm('刷牙了没？');
+          while (!ok) {
+            alert('快去刷牙！刷完再回来😏');
+            ok = confirm('刷完了吗？');
+          }
+          showSeriousPlan();
+          popConfetti(60);
+        }, 0);
+      }, 3000);
+    };
+
+    // 不原谅按钮：乱跑 + 点击 3 次消失
+    const noForgive = document.getElementById('noForgive');
+    let clickCount = 0;
+
+    function jump(){
+      const x = Math.random() * 300 - 150;
+      const y = Math.random() * 300 - 150;
+      noForgive.style.position = 'relative';
+      noForgive.style.left = x + 'px';
+      noForgive.style.top = y + 'px';
+    }
+
+    noForgive.addEventListener('mouseover', jump);
+
+    noForgive.addEventListener('click', function(){
+      clickCount++;
+      if (clickCount >= 3){
+        alert('好吧好吧，服了你了！不闹啦');
+        noForgive.style.display = 'none';
+        return;
+      }
+      jump();
+    });
+  </script>
+</body>
+</html>
